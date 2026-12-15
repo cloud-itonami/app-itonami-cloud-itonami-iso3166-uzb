@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-uzb
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.uzbmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-uzb")
+  (:iri-base "https://itonami.cloud/ns/uzb-market-entry-compliance#")
+
+  (class :uzb-market-entry-compliance/ItonamiBusinessEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:uzb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :uzb-market-entry-compliance/entityId)
+    (:required [:uzb-market-entry-compliance/entityId :uzb-market-entry-compliance/legalNameUz :uzb-market-entry-compliance/legalNameEn :uzb-market-entry-compliance/registrationDate :uzb-market-entry-compliance/entityFormCode :uzb-market-entry-compliance/isActive :uzb-market-entry-compliance/phaseId])
+    (:invariant "Every ItonamiBusinessEntity must have at least one active ItonamiStirTaxRecord before participating in any procurement tender.")
+    (:meaning "Taxpayer identity invariant"))
+
+  (class :uzb-market-entry-compliance/ItonamiStirTaxRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:uzb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :uzb-market-entry-compliance/stirRecordId)
+    (:required [:uzb-market-entry-compliance/stirRecordId :uzb-market-entry-compliance/stirNumber :uzb-market-entry-compliance/registrationDate :uzb-market-entry-compliance/taxStatus :uzb-market-entry-compliance/vatRegistered :uzb-market-entry-compliance/entityId])
+    (:invariant "An ItonamiEligibilityAssessment with isEligible=false must block participation in the associated ItonamiProcurementTender.")
+    (:meaning "Eligibility enforcement"))
+
+  (class :uzb-market-entry-compliance/ItonamiProcurementTender
+    (:extends [:kotoba/Resource])
+    (:implements [:uzb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :uzb-market-entry-compliance/tenderId)
+    (:required [:uzb-market-entry-compliance/tenderId :uzb-market-entry-compliance/tenderTitle :uzb-market-entry-compliance/publishDate :uzb-market-entry-compliance/deadlineDate :uzb-market-entry-compliance/estimatedValueUzs :uzb-market-entry-compliance/procurementMethod :uzb-market-entry-compliance/entityId :uzb-market-entry-compliance/assessmentId])
+    (:invariant "Only ItonamiStatuteProvisions with amendmentStatus='current' may be referenced by an ItonamiEligibilityAssessment.")
+    (:meaning "Legal currency invariant"))
+
+  (class :uzb-market-entry-compliance/ItonamiEligibilityAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:uzb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :uzb-market-entry-compliance/assessmentId)
+    (:required [:uzb-market-entry-compliance/assessmentId :uzb-market-entry-compliance/assessmentDate :uzb-market-entry-compliance/isEligible :uzb-market-entry-compliance/disqualificationReasons :uzb-market-entry-compliance/confidenceScore])
+    (:invariant "Compliance phases for a single ItonamiBusinessEntity must follow the order: registration, tax-setup, procurement-qualification; no phase may")
+    (:meaning "Phase sequencing invariant"))
+
+  (class :uzb-market-entry-compliance/ItonamiStatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:uzb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :uzb-market-entry-compliance/provisionId)
+    (:required [:uzb-market-entry-compliance/provisionId :uzb-market-entry-compliance/lawTitle :uzb-market-entry-compliance/articleNumber :uzb-market-entry-compliance/effectiveDate :uzb-market-entry-compliance/amendmentStatus :uzb-market-entry-compliance/assessmentId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A specific legal provision from Uzbek law relevant to market-entry or procurement compliance."))
+
+  (class :uzb-market-entry-compliance/ItonamiCompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:uzb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :uzb-market-entry-compliance/phaseId)
+    (:required [:uzb-market-entry-compliance/phaseId :uzb-market-entry-compliance/phaseName :uzb-market-entry-compliance/status :uzb-market-entry-compliance/startedAt :uzb-market-entry-compliance/completedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A phase in the market-entry compliance workflow for a business entity."))
+
+  (relation :uzb-market-entry-compliance/hasStirTaxRecord
+    (:from :uzb-market-entry-compliance/ItonamiBusinessEntity)
+    (:to :uzb-market-entry-compliance/ItonamiStirTaxRecord)
+    (:foreign-key :uzb-market-entry-compliance/entityId))
+
+  (relation :uzb-market-entry-compliance/participatesInTender
+    (:from :uzb-market-entry-compliance/ItonamiBusinessEntity)
+    (:to :uzb-market-entry-compliance/ItonamiProcurementTender)
+    (:foreign-key :uzb-market-entry-compliance/entityId))
+
+  (relation :uzb-market-entry-compliance/assessesEligibilityFor
+    (:from :uzb-market-entry-compliance/ItonamiEligibilityAssessment)
+    (:to :uzb-market-entry-compliance/ItonamiProcurementTender)
+    (:foreign-key :uzb-market-entry-compliance/assessmentId))
+
+  (relation :uzb-market-entry-compliance/governedByProvision
+    (:from :uzb-market-entry-compliance/ItonamiEligibilityAssessment)
+    (:to :uzb-market-entry-compliance/ItonamiStatuteProvision)
+    (:foreign-key :uzb-market-entry-compliance/assessmentId))
+
+  (relation :uzb-market-entry-compliance/tracksPhaseFor
+    (:from :uzb-market-entry-compliance/ItonamiCompliancePhase)
+    (:to :uzb-market-entry-compliance/ItonamiBusinessEntity)
+    (:foreign-key :uzb-market-entry-compliance/phaseId))
+
+  (action :uzb-market-entry-compliance/register-business-entity
+    (:target :uzb-market-entry-compliance/ItonamiBusinessEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new business entity record reflecting registration via birdarcha.uz."))
+
+  (action :uzb-market-entry-compliance/issue-stir-tax-record
+    (:target :uzb-market-entry-compliance/ItonamiStirTaxRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new STIR tax registration issued by the State Tax Committee."))
+
+  (action :uzb-market-entry-compliance/publish-procurement-tender
+    (:target :uzb-market-entry-compliance/ItonamiProcurementTender)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new public-sector procurement tender published on xarid.uzex.uz."))
+
+  (action :uzb-market-entry-compliance/perform-eligibility-assessment
+    (:target :uzb-market-entry-compliance/ItonamiEligibilityAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluate whether a business entity is eligible to participate in a procurement tender."))
+
+  (action :uzb-market-entry-compliance/advance-compliance-phase
+    (:target :uzb-market-entry-compliance/ItonamiCompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a compliance phase to the next status (in-progress to completed or blocked)."))
+
+)
