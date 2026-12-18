@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ItonamiEligibilityAssessment } from './ItonamiEligibilityAssessment.js';
+import type { Iso3166UzbConceptNode } from './Iso3166UzbConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ItonamiStatuteProvision {
+export namespace Iso3166UzbCrosswalkEdge {
   export type PropertyKeys =
-    | 'amendmentStatus'
-    | 'articleNumber'
-    | 'assessmentId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lawTitle'
-    | 'provisionId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessment: $SingleLinkAccessor<ItonamiEligibilityAssessment>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166UzbConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmendmentStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amendmentStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ArticleNumber'
+     *   display name: 'ConceptNodeId'
      */
-    readonly articleNumber: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AssessmentId'
-     */
-    readonly assessmentId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +58,9 @@ export namespace ItonamiStatuteProvision {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +82,33 @@ export namespace ItonamiStatuteProvision {
     /**
      *   property status: active
      *
-     *   display name: 'LawTitle'
+     *   display name: 'MappingRelation'
      */
-    readonly lawTitle: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provisionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ItonamiStatuteProvision {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ItonamiStatuteProvision, ItonamiStatuteProvision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UzbCrosswalkEdge, Iso3166UzbCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ItonamiStatuteProvision.Props = keyof ItonamiStatuteProvision.Props,
-  > = $Osdk.Instance<ItonamiStatuteProvision, OPTIONS, K>;
+    K extends keyof Iso3166UzbCrosswalkEdge.Props = keyof Iso3166UzbCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166UzbCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ItonamiStatuteProvision.Props = keyof ItonamiStatuteProvision.Props,
+    K extends keyof Iso3166UzbCrosswalkEdge.Props = keyof Iso3166UzbCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ItonamiStatuteProvision extends $ObjectTypeDefinition {
+export interface Iso3166UzbCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ItonamiStatuteProvision';
-  primaryKeyApiName: 'provisionId';
+  apiName: 'Iso3166UzbCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ItonamiStatuteProvision.ObjectSet;
-    props: ItonamiStatuteProvision.Props;
-    linksType: ItonamiStatuteProvision.Links;
-    strictProps: ItonamiStatuteProvision.StrictProps;
-    requiredProps: 'provisionId';
-    apiName: 'ItonamiStatuteProvision';
-    description: 'A specific legal provision from Uzbek law relevant to market-entry or procurement compliance.';
-    displayName: 'Statute Provision';
+    objectSet: Iso3166UzbCrosswalkEdge.ObjectSet;
+    props: Iso3166UzbCrosswalkEdge.Props;
+    linksType: Iso3166UzbCrosswalkEdge.Links;
+    strictProps: Iso3166UzbCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166UzbCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-UZB concepts to external registries.';
+    displayName: 'ISO3166-UZB Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,30 @@ export interface ItonamiStatuteProvision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessment: $ObjectMetadata.Link<ItonamiEligibilityAssessment, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166UzbConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'provisionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmendmentStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      amendmentStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ArticleNumber'
+       *   display name: 'ConceptNodeId'
        */
-      articleNumber: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AssessmentId'
-       */
-      assessmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +193,9 @@ export interface ItonamiStatuteProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +217,33 @@ export interface ItonamiStatuteProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LawTitle'
+       *   display name: 'MappingRelation'
        */
-      lawTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionId'
+       *   display name: 'OntologyVerificationState'
        */
-      provisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ItonamiStatuteProvision extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ItonamiStatuteProvision';
+    rid: 'ri.Iso3166UzbCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'provisionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ItonamiStatuteProvision = {
+export const Iso3166UzbCrosswalkEdge = {
   type: 'object',
-  apiName: 'ItonamiStatuteProvision',
+  apiName: 'Iso3166UzbCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'provisionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ItonamiStatuteProvision',
+    rid: 'ri.Iso3166UzbCrosswalkEdge',
   },
-} satisfies ItonamiStatuteProvision & { internalDoNotUseMetadata: { rid: string } } as ItonamiStatuteProvision;
+} satisfies Iso3166UzbCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166UzbCrosswalkEdge;
